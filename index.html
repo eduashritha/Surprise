@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#ffc0cb,#ff9eb5);
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+            background:white;
+            padding:50px 30px;
+            border-radius:25px;
+            max-width:500px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        h1{
+            font-family:'Playfair Display',serif;
+            color:#d6336c;
+            margin-bottom:20px;
+        }
+
+        p{
+            color:#444;
+            line-height:1.7;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            padding:14px 30px;
+            border:none;
+            border-radius:30px;
+            background:#ff4d6d;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#c9184a;
+            transform:scale(1.05);
+        }
+
+        .heart{
+            font-size:24px;
+            animation:beat 1s infinite;
+        }
+
+        @keyframes beat{
+            0%{transform:scale(1);}
+            50%{transform:scale(1.2);}
+            100%{transform:scale(1);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Just For You ❤️</h1>
+
+    <p>
+        As your wish, I made a special little webpage for you.
+        I wanted to create something that feels as warm and beautiful as our friendship.
+        <br><br>
+        This is just a small surprise…  
+        Click below and step into your birthday world ✨
+    </p>
+
+    <button class="btn" onclick="goToMainPage()">Open Your Surprise 🎁</button>
+
+    <div style="margin-top:20px;" class="heart">❤️</div>
+</div>
+
+<script>
+    function goToMainPage(){
+        window.location.href = "birthday.html";  
+        // Change this to your main webpage file name
+    }
+</script>
+
+</body>
+</html>

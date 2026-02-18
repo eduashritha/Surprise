@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(to bottom,#ffc0cb,#d8b4f8);
+    overflow-x:hidden;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    text-align:center;
+}
+
+/* HERO */
+.hero{
+    background:#ffc0cb;
+    flex-direction:column;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:48px;
+    color:#7a1f3d;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:18px;
+    color:#5a2a2a;
+}
+
+.btn{
+    margin-top:30px;
+    padding:12px 25px;
+    border-radius:25px;
+    border:none;
+    background:#ff6b81;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#ff4757;
+}
+
+/* MESSAGE */
+.message{
+    background:#6c5ce7;
+    color:white;
+    border-radius:20px;
+    margin:50px;
+}
+
+.message h2{
+    font-family:'Playfair Display',serif;
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.message p{
+    max-width:800px;
+    line-height:1.7;
+}
+
+/* GALLERY */
+.gallery{
+    background:#ffc0cb;
+    flex-direction:column;
+}
+
+.gallery h2{
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.images{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    width:100%;
+    max-width:1000px;
+}
+
+.images img{
+    width:100%;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.images img:hover{
+    transform:scale(1.05);
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:fixed;
+    color:red;
+    animation:float 5s linear infinite;
+    font-size:20px;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* ===== BEAUTIFUL 3 TIER CAKE ===== */
+
+.cake-container{
+    display:none;
+    margin-top:40px;
+    justify-content:center;
+}
+
+.cake{
+    position:relative;
+    width:280px;
+    height:380px; /* Increased height for plate */
+}
+
+/* Plate */
+.plate{
+    position:absolute;
+    bottom:0;
+    width:320px;
+    height:40px;
+    background:#f8f8f8;
+    border-radius:50%;
+    left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Bottom tier */
+.tier1{
+    position:absolute;
+    bottom:40px; /* Above plate */
+    width:280px;
+    height:120px;
+    background:linear-gradient(to bottom, #ffe5ec, #ffb3c1);
+    border-radius:20px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    border:2px solid #ffb3c1;
+}
+
+/* Middle tier */
+.tier2{
+    position:absolute;
+    bottom:160px; /* Touching tier1 */
+    left:40px;
+    width:200px;
+    height:95px;
+    background:linear-gradient(to bottom, #ffd6e0, #ffa8b8);
+    border-radius:20px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    border:2px solid #ffa8b8;
+}
+
+/* Top tier */
+.tier3{
+    position:absolute;
+    bottom:255px; /* Touching tier2 */
+    left:85px;
+    width:110px;
+    height:75px;
+    background:linear-gradient(to bottom, #ffc2d1, #ff9bb3);
+    border-radius:20px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    border:2px solid #ff9bb3;
+}
+
+
+/* Stars decoration */
+.star{
+    position:absolute;
+    color:#ffb703;
+    font-size:16px;
+}
+
+.s1{bottom:75px;left:50px;} /* Adjusted */
+.s2{bottom:100px;left:140px;} /* Adjusted */
+.s3{bottom:70px;left:220px;} /* Adjusted */
+.s4{bottom:200px;left:110px;} /* Adjusted for tier2 */
+.s5{bottom:290px;left:135px;} /* Adjusted for tier3 */
+.s6{bottom:90px;left:120px;} /* tier1 */
+.s7{bottom:180px;left:120px;} /* tier2 */
+.s8{bottom:270px;left:120px;} /* tier3 */
+
+/* Sprinkles */
+.sprinkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+}
+
+.sprinkle.pink{background:#ff69b4;}
+.sprinkle.blue{background:#00bfff;}
+.sprinkle.yellow{background:#ffd700;}
+.sprinkle.green{background:#32cd32;}
+
+/* Sprinkles on tiers */
+.tier1 .sprinkle:nth-child(1){bottom:20px;left:60px;}
+.tier1 .sprinkle:nth-child(2){bottom:40px;left:180px;}
+.tier1 .sprinkle:nth-child(3){bottom:60px;left:100px;}
+.tier1 .sprinkle:nth-child(4){bottom:80px;left:220px;}
+.tier1 .sprinkle:nth-child(5){bottom:30px;left:140px;}
+.tier1 .sprinkle:nth-child(6){bottom:70px;left:50px;}
+.tier1 .sprinkle:nth-child(7){bottom:50px;left:200px;}
+.tier1 .sprinkle:nth-child(8){bottom:90px;left:80px;}
+
+.tier2 .sprinkle:nth-child(1){bottom:20px;left:60px;}
+.tier2 .sprinkle:nth-child(2){bottom:40px;left:140px;}
+.tier2 .sprinkle:nth-child(3){bottom:60px;left:100px;}
+.tier2 .sprinkle:nth-child(4){bottom:30px;left:80px;}
+.tier2 .sprinkle:nth-child(5){bottom:50px;left:160px;}
+.tier2 .sprinkle:nth-child(6){bottom:70px;left:120px;}
+.tier2 .sprinkle:nth-child(7){bottom:25px;left:170px;}
+
+.tier3 .sprinkle:nth-child(1){bottom:20px;left:40px;}
+.tier3 .sprinkle:nth-child(2){bottom:40px;left:70px;}
+.tier3 .sprinkle:nth-child(3){bottom:30px;left:55px;}
+.tier3 .sprinkle:nth-child(4){bottom:50px;left:45px;}
+.tier3 .sprinkle:nth-child(5){bottom:35px;left:80px;}
+
+/* Cherry on top */
+
+
+.cherry::before{
+    content:"";
+    position:absolute;
+    top:-5px;
+    left:50%;
+    transform:translateX(-50%);
+    width:8px;
+    height:12px;
+    background:#228b22;
+    border-radius:4px;
+}
+
+/* Candle */
+.candle{
+    position:absolute;
+    bottom:330px; /* On top of tier3 */
+    left:50%;
+    transform:translateX(-50%);
+    width:14px;
+    height:50px;
+    background:repeating-linear-gradient(
+        45deg,
+        #06d6a0,
+        #06d6a0 6px,
+        #118ab2 6px,
+        #118ab2 12px
+    );
+    border-radius:6px;
+}
+
+/* Flame */
+.flame{
+    position:absolute;
+    bottom:380px; /* Above candle */
+    left:50%;
+    transform:translateX(-50%);
+    width:18px;
+    height:18px;
+    background:radial-gradient(circle,#ffd000,#ff6b00);
+    border-radius:50%;
+    animation:flicker 0.3s infinite alternate;
+    display:none;
+}
+
+@keyframes flicker{
+    from{transform:translateX(-50%) scale(1);}
+    to{transform:translateX(-50%) scale(1.2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1>Happy Birthday, Beautiful Bestieee ❤️</h1>
+    <p>Today is all about celebrating you and the joy you bring to my life.</p>
+
+    <button class="btn" onclick="startCelebration()">Start the Celebration 🎉</button>
+
+    <div class="cake-container" id="cakeContainer">
+        <div class="cake">
+            <div class="plate"></div>
+            <div class="tier1">
+                <div class="sprinkle pink"></div>
+                <div class="sprinkle blue"></div>
+                <div class="sprinkle yellow"></div>
+                <div class="sprinkle green"></div>
+                <div class="sprinkle pink"></div>
+                <div class="sprinkle blue"></div>
+                <div class="sprinkle yellow"></div>
+                <div class="sprinkle green"></div>
+            </div>
+            <div class="tier2">
+                <div class="sprinkle pink"></div>
+                <div class="sprinkle blue"></div>
+                <div class="sprinkle yellow"></div>
+                <div class="sprinkle green"></div>
+                <div class="sprinkle pink"></div>
+                <div class="sprinkle yellow"></div>
+                <div class="sprinkle blue"></div>
+            </div>
+            <div class="tier3">
+                <div class="sprinkle pink"></div>
+                <div class="sprinkle blue"></div>
+                <div class="sprinkle yellow"></div>
+                <div class="sprinkle green"></div>
+                <div class="sprinkle pink"></div>
+            </div>
+
+            <div class="star s1">★</div>
+            <div class="star s2">★</div>
+            <div class="star s3">★</div>
+            <div class="star s4">★</div>
+            <div class="star s5">★</div>
+            <div class="star s6">★</div>
+            <div class="star s7">★</div>
+            <div class="star s8">★</div>
+
+            <div class="cherry"></div>
+            <div class="candle"></div>
+            <div class="flame" id="flame"></div>
+
+        </div>
+    </div>
+</section>
+
+<section class="message">
+    <h2>A Special Message for You 💖</h2>
+    <p>
+        On this special day, I just want you to know how much I truly love being your best friend all these years. Thank you for coming into my life and staying by my side whenever I needed you. You’ve always understood my feelings without me even explaining them, comforted me when I was low, encouraged me when I doubted myself, and believed in me even when I couldn’t believe in myself.
+        <br><br>
+
+        I may not know what the future holds for me, but knowing that you trust I’ll achieve something bigger gives me so much strength. Your faith in me means more than you’ll ever know.
+        <br><br>
+
+        I want you to know that I’ll always be there for you too — in every situation, in every high and low. You can share anything with me without hesitation. Your happiness, your dreams, your fears — I’m always here.
+        <br><br>
+
+        I truly hope you achieve everything you’ve ever dreamed of, because you deserve nothing less than the best. And no matter where life takes us, I hope our trio stays strong and forever, just like it is now.
+        <br><br>
+        I hope we will travell together and make memories more in future 
+        <br><br>
+        ekkuva aypoinda 😂 its okay ni brithday kadha iroj njoy chey ,edo pedha gifts evaleka ela chesa 
+        manchiga koruko that i will get into nice position ani appudu machi gifts istha ela virtual kakunda real ga 
+        appati varaku idi enjoy chey 
+        <br><br>
+        Appati varaku mamali marchipokuknda chusko 
+        <br><br>
+        <br><bold>-Itlu ni besti ashuuu</bold><br>
+        <br><br>
+        <strong>Happy Birthday Meri Jann ❤️</strong>
+    </p>
+</section>
+
+
+<section class="gallery">
+    <h2>Our Beautiful Memories 📸</h2>
+    <div class="images">
+        <img src="photo5.jpeg">
+        <img src="photo2.jpeg">
+        <img src="photo3.jpeg">
+        <img src="photo4.jpeg">
+        <img src="photo9.jpeg">
+        <img src="photo1.jpeg">
+        <img src="photo6.jpeg">
+        <img src="photo12.jpeg">
+        <img src="photo7.jpeg">
+        <img src="photo10.jpeg">
+        <img src="photo11.jpeg">
+        <img src="photo8.jpeg">
+        <img src="photo13.jpeg">
+    </div>
+</section>
+
+<audio id="birthdaySong" src="happybirthday.mp3"></audio>
+
+<script>
+function startCelebration(){
+    confetti({
+        particleCount:300,
+        spread:150,
+        origin:{y:0.6}
+    });
+
+    document.getElementById("cakeContainer").style.display="flex";
+    document.getElementById("flame").style.display="block";
+    document.getElementById("birthdaySong").play();
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},5000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
